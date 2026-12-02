@@ -1,9 +1,7 @@
-import os
 import sys
 from pathlib import Path
 import pandas as pd
 
-# Allow importing from ml/src and ml/api when teammates merge their files
 ML_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML_ROOT / "src"))
 sys.path.insert(0, str(ML_ROOT))
@@ -41,7 +39,6 @@ def test_ml_health_and_predict_contract():
     """If FastAPI app exists yet, verify /health and /predict return 200 OK."""
     api_file = ML_ROOT / "api" / "main.py"
     if not api_file.exists():
-        # Part 2 not merged yet; pass skeleton check
         assert True
         return
 
