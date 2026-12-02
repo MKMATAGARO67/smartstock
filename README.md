@@ -21,7 +21,7 @@ Download `train.csv` into `ml/data/raw/` (it is git-ignored). A small sample is 
 
 | Part                    | Owner                          | Branch                    |
 | ----------------------- | ------------------------------ | ------------------------- |
-| 1. Data & EDA           | _name_                         | `feature/data-eda`        |
+| 1. Data & EDA           | Anne M. Magenta28                 | `feature/data-eda`        |
 | 2. ML model & ML API    | _name_                         | `feature/ml-model`        |
 | 3. Backend API          | _name_                         | `feature/backend-api`     |
 | 4. Frontend             | _name_                         | `feature/frontend`        |
