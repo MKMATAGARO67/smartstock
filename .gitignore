@@ -1,0 +1,26 @@
+# Python
+ml/venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data (download from Kaggle, never commit)
+ml/data/raw/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Secrets & local files
+.env
+.env.local
+*.db
+*.db-journal
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
