@@ -8,7 +8,6 @@ sys.path.insert(0, str(ML_ROOT))
 
 
 def test_time_split_no_future_leakage():
-    """Verify chronological 80/20 split keeps all validation dates strictly after training dates."""
     dates = pd.date_range("2026-01-01", periods=20, freq="D")
     df = pd.DataFrame({"date": dates, "sales": range(20)})
     split_idx = int(len(df) * 0.8)
@@ -17,7 +16,6 @@ def test_time_split_no_future_leakage():
 
 
 def test_cold_start_fallback_logic():
-    """Verify products with fewer than 7 days of sales fall back safely without negative output."""
     def fallback_predict(recent_sales, reorder_level=10):
         if len(recent_sales) == 0:
             return float(reorder_level), True
@@ -36,7 +34,6 @@ def test_cold_start_fallback_logic():
 
 
 def test_ml_health_and_predict_contract():
-    """If FastAPI app exists yet, verify /health and /predict return 200 OK."""
     api_file = ML_ROOT / "api" / "main.py"
     if not api_file.exists():
         assert True
@@ -50,15 +47,13 @@ def test_ml_health_and_predict_contract():
     assert health_res.status_code == 200
     assert health_res.json().get("status") == "ok"
 
-    predict_res = client.post(
-        "/predict",
-        json={
-            "product_id": 1,
-            "date": "2026-12-03",
-            "recent_sales":,
-            "selling_price": 250.0,
-            "category_id": 2,
-        },
-    )
+    sample_payload = {
+        "product_id": 1,
+        "date": "2026-12-03",
+        "recent_sales": list(range(10, 17)),
+        "selling_price": 250.0,
+        "category_id": 2,
+    }
+    predict_res = client.post("/predict", json=sample_payload)
     assert predict_res.status_code == 200
     assert "predicted_demand" in predict_res.json()
