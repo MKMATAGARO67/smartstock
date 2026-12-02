@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  ml:
+    build: ./ml
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=file:./dev.db
+      - JWT_SECRET=smartstock-dev-secret
+      - ML_URL=http://ml:8000
+      - ML_MOCK=false
+    depends_on:
+      - ml
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000
+    depends_on:
+      - backend
